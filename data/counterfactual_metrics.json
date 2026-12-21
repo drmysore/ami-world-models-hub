@@ -1,0 +1,155 @@
+{
+  "runtime_seconds": 55.85961174964905,
+  "config": {
+    "latent_dim": 6,
+    "epochs": 28,
+    "batch_size": 128,
+    "n_train_factual": 850,
+    "n_eval_counterfactual": 400,
+    "seed": 42
+  },
+  "counterfactual_r2": {
+    "boat_current": {
+      "probe_true_state_r2": 0.9768466160973786,
+      "factual_latent_r2": 0.3710421481051661,
+      "counterfactual_latent_r2": 0.9400942846945846,
+      "factual_state_r2": 0.3597990191050672,
+      "counterfactual_state_r2": 0.9632815480904202,
+      "factual_latent_rmse": 0.46751174330711365,
+      "counterfactual_latent_rmse": 0.1442832499742508,
+      "factual_state_rmse": 0.22576622664928436,
+      "counterfactual_state_rmse": 0.05406833812594414,
+      "factual_state_l2_error": 0.297119677066803,
+      "counterfactual_state_l2_error": 0.06728944182395935,
+      "oracle_phys_factual_l2_error": 0.29429757595062256,
+      "oracle_phys_rr_l2_error": 0.011252382770180702,
+      "oracle_phys_rr_r2": 0.9986176466226266,
+      "oracle_phys_factual_r2": 0.37405937668680955,
+      "train_seconds": 13.278841018676758,
+      "final_pred_loss": 0.1989592377628599,
+      "final_sigreg_loss": 0.187225484422275,
+      "latent_effective_rank": 1.7998909950256348,
+      "latent_mean_std": 0.6144861578941345,
+      "extra_counterfactual_params": 0
+    },
+    "drone_wind": {
+      "probe_true_state_r2": 0.9961960674137725,
+      "factual_latent_r2": 0.6247538966725362,
+      "counterfactual_latent_r2": 0.9817843883085176,
+      "factual_state_r2": 0.6352807050386127,
+      "counterfactual_state_r2": 0.9923824120613783,
+      "factual_latent_rmse": 0.45846837759017944,
+      "counterfactual_latent_rmse": 0.10101204365491867,
+      "factual_state_rmse": 0.1381712704896927,
+      "counterfactual_state_rmse": 0.019968578591942787,
+      "factual_state_l2_error": 0.18145602941513062,
+      "counterfactual_state_l2_error": 0.024161748588085175,
+      "oracle_phys_factual_l2_error": 0.17842742800712585,
+      "oracle_phys_rr_l2_error": 0.002901623258367181,
+      "oracle_phys_rr_r2": 0.999877545594427,
+      "oracle_phys_factual_r2": 0.6506714315797077,
+      "train_seconds": 14.668420553207397,
+      "final_pred_loss": 0.17268051632813045,
+      "final_sigreg_loss": 0.13932252249547414,
+      "latent_effective_rank": 1.926023244857788,
+      "latent_mean_std": 0.7186035513877869,
+      "extra_counterfactual_params": 0
+    },
+    "multiplicative_disturbance": {
+      "probe_true_state_r2": 0.9427074711655264,
+      "factual_latent_r2": 0.6222489599547206,
+      "counterfactual_latent_r2": 0.31863374116325005,
+      "factual_state_r2": 0.621026186580929,
+      "counterfactual_state_r2": 0.28897334468284064,
+      "factual_latent_rmse": 0.4407484829425812,
+      "counterfactual_latent_rmse": 0.5919408202171326,
+      "factual_state_rmse": 0.14484038949012756,
+      "counterfactual_state_rmse": 0.198393777012825,
+      "factual_state_l2_error": 0.17721524834632874,
+      "counterfactual_state_l2_error": 0.23723118007183075,
+      "oracle_phys_factual_l2_error": 0.1668604016304016,
+      "oracle_phys_rr_l2_error": 0.22903147339820862,
+      "oracle_phys_rr_r2": 0.3060792253065744,
+      "oracle_phys_factual_r2": 0.6548283477157073,
+      "train_seconds": 9.63336443901062,
+      "final_pred_loss": 0.16100373012678965,
+      "final_sigreg_loss": 0.13284006821257727,
+      "latent_effective_rank": 1.9696580171585083,
+      "latent_mean_std": 0.7039064764976501,
+      "extra_counterfactual_params": 0
+    }
+  },
+  "horizon_scaling": {
+    "horizons": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "factual_jepa_l2_error": [
+      0.060877714306116104,
+      0.10547526180744171,
+      0.2044380158185959,
+      0.37250304222106934
+    ],
+    "counterfactual_jepa_l2_error": [
+      0.05158546566963196,
+      0.059682197868824005,
+      0.06365785747766495,
+      0.08676005154848099
+    ],
+    "oracle_phys_rr_l2_error": [
+      0.0004690095374826342,
+      0.0028316699899733067,
+      0.010681253857910633,
+      0.04027024656534195
+    ],
+    "factual_state_r2": [
+      0.7705214943276409,
+      0.5473102518759286,
+      0.35226092414952315,
+      0.34107792474159904
+    ],
+    "counterfactual_state_r2": [
+      0.8280102738881624,
+      0.8454366954151422,
+      0.9300119946617922,
+      0.9599466456073773
+    ],
+    "factual_jepa_slope": 0.796237582269117,
+    "counterfactual_jepa_slope": 0.21069363741716252,
+    "oracle_phys_rr_slope": 1.9330326766598822
+  },
+  "hindsight_planning": {
+    "boat_current": {
+      "n_trials": 120,
+      "success_tolerance": 0.08,
+      "mean_factual_miss_error": 0.23937236294150352,
+      "oracle_no_outcome_success_rate": 0.09166666666666666,
+      "factual_jepa_success_rate": 0.075,
+      "counterfactual_jepa_success_rate": 0.5666666666666667,
+      "oracle_no_outcome_mean_error": 0.18813166934996844,
+      "factual_jepa_mean_error": 0.18839363294343153,
+      "counterfactual_jepa_mean_error": 0.08037625444897761
+    },
+    "drone_wind": {
+      "n_trials": 120,
+      "success_tolerance": 0.08,
+      "mean_factual_miss_error": 0.19108343552798032,
+      "oracle_no_outcome_success_rate": 0.3,
+      "factual_jepa_success_rate": 0.26666666666666666,
+      "counterfactual_jepa_success_rate": 0.975,
+      "oracle_no_outcome_mean_error": 0.1229818883507202,
+      "factual_jepa_mean_error": 0.11869926450308413,
+      "counterfactual_jepa_mean_error": 0.03617728672882852
+    }
+  },
+  "attribution": {
+    "n_episodes": 100,
+    "overall_accuracy": 0.91,
+    "bad_decision_recall": 0.82,
+    "bad_luck_recall": 1.0,
+    "mean_decision_share_on_bad_decision": 0.7266247833390005,
+    "mean_luck_share_on_bad_luck": 0.9220617193221741
+  }
+}

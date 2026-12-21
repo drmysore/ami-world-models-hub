@@ -1,0 +1,333 @@
+{
+  "environment": {
+    "name": "FourRoomDistractorEnv",
+    "image_size": 32,
+    "num_distractors": 3,
+    "train_episodes": 128,
+    "val_episodes": 32,
+    "episode_length": 48,
+    "tasks_per_horizon": 10
+  },
+  "training": {
+    "1-Level Flat JEPA": {
+      "num_levels": 1,
+      "strides": [
+        1
+      ],
+      "num_parameters": 34400,
+      "train_time_s": 6.83,
+      "final_metrics": {
+        "l1_pred": 0.06097,
+        "l1_sigreg": 5.37626,
+        "total_loss": 0.27602
+      }
+    },
+    "2-Level H-JEPA": {
+      "num_levels": 2,
+      "strides": [
+        1,
+        4
+      ],
+      "num_parameters": 74088,
+      "train_time_s": 10.7,
+      "final_metrics": {
+        "l1_pred": 0.06505,
+        "l1_sigreg": 4.31836,
+        "l2_pred": 0.09358,
+        "l2_sigreg": 4.1239,
+        "bridge_2_to_1": 0.0082,
+        "total_loss": 0.70284
+      }
+    },
+    "3-Level H-JEPA": {
+      "num_levels": 3,
+      "strides": [
+        1,
+        4,
+        12
+      ],
+      "num_parameters": 113776,
+      "train_time_s": 17.24,
+      "final_metrics": {
+        "l1_pred": 0.05895,
+        "l1_sigreg": 5.87535,
+        "l2_pred": 0.07578,
+        "l2_sigreg": 5.07944,
+        "l3_pred": 0.1072,
+        "l3_sigreg": 7.28319,
+        "bridge_2_to_1": 0.01198,
+        "bridge_3_to_2": 0.00934,
+        "total_loss": 1.22563
+      }
+    }
+  },
+  "planning_benchmark": {
+    "1-Level Flat JEPA": {
+      "short": {
+        "num_tasks": 10,
+        "success_rate": 0.8,
+        "mean_steps": 6.4,
+        "mean_final_dist": 0.0952,
+        "mean_rollouts": 460.8,
+        "mean_predictor_calls": 4608.0,
+        "mean_plan_time_ms": 42.08
+      },
+      "medium": {
+        "num_tasks": 10,
+        "success_rate": 0.7,
+        "mean_steps": 27.8,
+        "mean_final_dist": 0.1148,
+        "mean_rollouts": 1862.4,
+        "mean_predictor_calls": 18624.0,
+        "mean_plan_time_ms": 176.71
+      },
+      "long": {
+        "num_tasks": 10,
+        "success_rate": 0.1,
+        "mean_steps": 55.2,
+        "mean_final_dist": 0.4804,
+        "mean_rollouts": 3590.4,
+        "mean_predictor_calls": 35904.0,
+        "mean_plan_time_ms": 319.54
+      },
+      "overall": {
+        "num_tasks": 30,
+        "success_rate": 0.5333,
+        "mean_steps": 29.8,
+        "mean_final_dist": 0.2301,
+        "mean_rollouts": 1971.2,
+        "mean_predictor_calls": 19712.0,
+        "mean_plan_time_ms": 179.44
+      }
+    },
+    "2-Level H-JEPA": {
+      "short": {
+        "num_tasks": 10,
+        "success_rate": 1.0,
+        "mean_steps": 5.4,
+        "mean_final_dist": 0.0764,
+        "mean_rollouts": 440.0,
+        "mean_predictor_calls": 2076.8,
+        "mean_plan_time_ms": 35.82
+      },
+      "medium": {
+        "num_tasks": 10,
+        "success_rate": 0.9,
+        "mean_steps": 23.4,
+        "mean_final_dist": 0.0964,
+        "mean_rollouts": 1660.0,
+        "mean_predictor_calls": 7835.2,
+        "mean_plan_time_ms": 132.84
+      },
+      "long": {
+        "num_tasks": 10,
+        "success_rate": 0.5,
+        "mean_steps": 47.1,
+        "mean_final_dist": 0.3296,
+        "mean_rollouts": 3200.0,
+        "mean_predictor_calls": 15104.0,
+        "mean_plan_time_ms": 258.38
+      },
+      "overall": {
+        "num_tasks": 30,
+        "success_rate": 0.8,
+        "mean_steps": 25.3,
+        "mean_final_dist": 0.1674,
+        "mean_rollouts": 1766.7,
+        "mean_predictor_calls": 8338.7,
+        "mean_plan_time_ms": 142.34
+      }
+    },
+    "3-Level H-JEPA": {
+      "short": {
+        "num_tasks": 10,
+        "success_rate": 1.0,
+        "mean_steps": 8.1,
+        "mean_final_dist": 0.0767,
+        "mean_rollouts": 972.0,
+        "mean_predictor_calls": 3790.8,
+        "mean_plan_time_ms": 67.8
+      },
+      "medium": {
+        "num_tasks": 10,
+        "success_rate": 0.8,
+        "mean_steps": 24.7,
+        "mean_final_dist": 0.1397,
+        "mean_rollouts": 2818.8,
+        "mean_predictor_calls": 10702.8,
+        "mean_plan_time_ms": 195.4
+      },
+      "long": {
+        "num_tasks": 10,
+        "success_rate": 0.7,
+        "mean_steps": 41.0,
+        "mean_final_dist": 0.1866,
+        "mean_rollouts": 4568.4,
+        "mean_predictor_calls": 17064.0,
+        "mean_plan_time_ms": 305.92
+      },
+      "overall": {
+        "num_tasks": 30,
+        "success_rate": 0.8333,
+        "mean_steps": 24.6,
+        "mean_final_dist": 0.1343,
+        "mean_rollouts": 2786.4,
+        "mean_predictor_calls": 10519.2,
+        "mean_plan_time_ms": 189.7
+      }
+    }
+  },
+  "compute_efficiency": {
+    "1-Level Flat JEPA": [
+      {
+        "budget_scale": 0.25,
+        "success_rate": 0.0,
+        "mean_rollouts": 744.0,
+        "mean_rollouts_per_replan": 48.0,
+        "mean_predictor_calls": 7440.0,
+        "mean_predictor_calls_per_replan": 480.0,
+        "mean_plan_time_ms": 232.59
+      },
+      {
+        "budget_scale": 0.5,
+        "success_rate": 0.125,
+        "mean_rollouts": 1452.0,
+        "mean_rollouts_per_replan": 96.0,
+        "mean_predictor_calls": 14520.0,
+        "mean_predictor_calls_per_replan": 960.0,
+        "mean_plan_time_ms": 234.09
+      },
+      {
+        "budget_scale": 1.0,
+        "success_rate": 0.375,
+        "mean_rollouts": 2688.0,
+        "mean_rollouts_per_replan": 192.0,
+        "mean_predictor_calls": 26880.0,
+        "mean_predictor_calls_per_replan": 1920.0,
+        "mean_plan_time_ms": 243.55
+      },
+      {
+        "budget_scale": 1.5,
+        "success_rate": 0.25,
+        "mean_rollouts": 4176.0,
+        "mean_rollouts_per_replan": 288.0,
+        "mean_predictor_calls": 41760.0,
+        "mean_predictor_calls_per_replan": 2880.0,
+        "mean_plan_time_ms": 267.23
+      }
+    ],
+    "2-Level H-JEPA": [
+      {
+        "budget_scale": 0.25,
+        "success_rate": 0.5,
+        "mean_rollouts": 802.5,
+        "mean_rollouts_per_replan": 60.0,
+        "mean_predictor_calls": 3691.5,
+        "mean_predictor_calls_per_replan": 276.0,
+        "mean_plan_time_ms": 202.14
+      },
+      {
+        "budget_scale": 0.5,
+        "success_rate": 0.75,
+        "mean_rollouts": 1225.0,
+        "mean_rollouts_per_replan": 100.0,
+        "mean_predictor_calls": 5782.0,
+        "mean_predictor_calls_per_replan": 472.0,
+        "mean_plan_time_ms": 188.51
+      },
+      {
+        "budget_scale": 1.0,
+        "success_rate": 0.75,
+        "mean_rollouts": 2300.0,
+        "mean_rollouts_per_replan": 200.0,
+        "mean_predictor_calls": 10856.0,
+        "mean_predictor_calls_per_replan": 944.0,
+        "mean_plan_time_ms": 185.08
+      },
+      {
+        "budget_scale": 1.5,
+        "success_rate": 0.625,
+        "mean_rollouts": 3637.5,
+        "mean_rollouts_per_replan": 300.0,
+        "mean_predictor_calls": 17169.0,
+        "mean_predictor_calls_per_replan": 1416.0,
+        "mean_plan_time_ms": 203.7
+      }
+    ],
+    "3-Level H-JEPA": [
+      {
+        "budget_scale": 0.25,
+        "success_rate": 0.625,
+        "mean_rollouts": 1300.5,
+        "mean_rollouts_per_replan": 102.0,
+        "mean_predictor_calls": 4815.0,
+        "mean_predictor_calls_per_replan": 379.5,
+        "mean_plan_time_ms": 264.61
+      },
+      {
+        "budget_scale": 0.5,
+        "success_rate": 0.875,
+        "mean_rollouts": 2045.2,
+        "mean_rollouts_per_replan": 162.0,
+        "mean_predictor_calls": 7661.2,
+        "mean_predictor_calls_per_replan": 610.0,
+        "mean_plan_time_ms": 264.48
+      },
+      {
+        "budget_scale": 1.0,
+        "success_rate": 0.375,
+        "mean_rollouts": 4374.0,
+        "mean_rollouts_per_replan": 324.0,
+        "mean_predictor_calls": 16213.5,
+        "mean_predictor_calls_per_replan": 1208.8,
+        "mean_plan_time_ms": 293.69
+      },
+      {
+        "budget_scale": 1.5,
+        "success_rate": 0.5,
+        "mean_rollouts": 6500.2,
+        "mean_rollouts_per_replan": 486.0,
+        "mean_predictor_calls": 24117.8,
+        "mean_predictor_calls_per_replan": 1815.6,
+        "mean_plan_time_ms": 303.61
+      }
+    ]
+  },
+  "pixel_baseline_probe": {
+    "agent_pos_r2": 0.8931,
+    "agent_pos_mae": 0.0558,
+    "room_accuracy": 0.9657,
+    "distractor_pos_r2": 0.4512,
+    "distractor_invariance": 0.5488
+  },
+  "representation_probes": {
+    "level_1": {
+      "stride": 1,
+      "agent_pos_r2": 0.9142,
+      "agent_pos_mae": 0.0472,
+      "room_accuracy": 0.9857,
+      "distractor_pos_r2": 0.0112,
+      "distractor_invariance": 0.9888,
+      "effective_rank": 7.508
+    },
+    "level_2": {
+      "stride": 4,
+      "agent_pos_r2": 0.9556,
+      "agent_pos_mae": 0.0341,
+      "room_accuracy": 0.9943,
+      "distractor_pos_r2": 0.0064,
+      "distractor_invariance": 0.9936,
+      "effective_rank": 4.81
+    },
+    "level_3": {
+      "stride": 12,
+      "agent_pos_r2": 0.983,
+      "agent_pos_mae": 0.0226,
+      "room_accuracy": 0.9714,
+      "distractor_pos_r2": 0.0095,
+      "distractor_invariance": 0.9905,
+      "effective_rank": 4.975
+    }
+  },
+  "total_runtime_s": 86.05
+}

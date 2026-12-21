@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMI Labs World Models — Open-Source Research Portfolio | drmysore</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a30;
+      --surface-2: #192340;
+      --border: #263357;
+      --text: #e8eefc;
+      --muted: #98a8cc;
+      --accent: #6366f1;
+      --accent-2: #22d3ee;
+      --success: #34d399;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #17224a 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+    .hero {
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(99,102,241,0.16), rgba(34,211,238,0.08));
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 28px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--accent-2);
+    }
+    .badge.green { color: var(--success); }
+    h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.2; }
+    .subtitle { color: var(--muted); max-width: 780px; margin: 0 0 20px; font-size: 1rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .kpi {
+      background: rgba(18, 26, 48, 0.85); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px;
+    }
+    .kpi .val { font-size: 1.65rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .kpi .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 20px; }
+    .tab {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px;
+      transition: all 0.15s ease;
+    }
+    .tab:hover { border-color: var(--accent); color: var(--text); }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; margin-bottom: 20px;
+    }
+    .card h2 { margin-top: 0; font-size: 1.35rem; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 14px 0; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .plots { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 18px; }
+    .plot-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    }
+    .plot-box img { width: 100%; display: block; }
+    .plot-cap { padding: 10px 12px; font-size: 12px; color: var(--muted); }
+    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">AMI Labs 2026 Research Line</span>
+        <span class="badge green">75 / 75 Pytest Passing</span>
+        <span class="badge">PyTorch · Raw Pixels · CPU Reproducible</span>
+      </div>
+      <h1>AMI Labs JEPA World Models Portfolio</h1>
+      <p class="subtitle">
+        Reproducible implementations, ablations, and empirical benchmarks across four flagship AMI Labs world-model pillars by <strong>drmysore</strong>:
+        LeWorldModel (<code>SIGReg</code>), Counterfactual World Models, H-JEPA Hierarchical Planning, and Augmented Lagrangian Multiple Shooting.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="val">100.0%</div><div class="lbl">LeWM Visual CEM Planning</div></div>
+        <div class="kpi"><div class="val">0.992 R²</div><div class="lbl">Counterfactual Residual Reuse</div></div>
+        <div class="kpi"><div class="val">7× Gain</div><div class="lbl">H-JEPA 2-Doorway (10% → 70%)</div></div>
+        <div class="kpi"><div class="val">3.7× Lower</div><div class="lbl">Multiple Shooting Obstacle Error</div></div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" onclick="showTab('overview', this)">Overview</button>
+      <button class="tab" onclick="showTab('p1', this)">1. LeWorldModel (SIGReg)</button>
+      <button class="tab" onclick="showTab('p2', this)">2. Counterfactual JEPA</button>
+      <button class="tab" onclick="showTab('p3', this)">3. H-JEPA Hierarchy</button>
+      <button class="tab" onclick="showTab('p4', this)">4. Multiple Shooting</button>
+    </nav>
+
+    <section id="overview" class="panel active">
+      <div class="card">
+        <h2>Four-Repository Summary Matrix</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Repository</th><th>Paper Basis</th><th>Tests</th><th>Key Measured Outcome</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://github.com/drmysore/lewm-control-anomaly-lab">lewm-control-anomaly-lab</a></td>
+                <td>LeWorldModel (arXiv:2603.19312)</td>
+                <td class="num">14/14</td>
+                <td>Probe R² <strong>0.961</strong> vs 0.275 collapsed; <strong>100%</strong> CEM planning; <strong>0.910</strong> VoE AUROC</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/drmysore/counterfactual-jepa-whatif">counterfactual-jepa-whatif</a></td>
+                <td>Counterfactual WMs (arXiv:2611.24778)</td>
+                <td class="num">17/17</td>
+                <td>State R² <strong>0.963</strong> Boat / <strong>0.992</strong> Drone; O(h²) slope <strong>1.93</strong>; <strong>97.5%</strong> drone hindsight</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/drmysore/hjepa-hierarchical-planner">hjepa-hierarchical-planner</a></td>
+                <td>H-JEPA (arXiv:2610.06805)</td>
+                <td class="num">17/17</td>
+                <td>2-doorway planning <strong>10% → 50% → 70%</strong>; <strong>99.0%+</strong> distractor invariance</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/drmysore/jepa-planner-benchmark">jepa-planner-benchmark</a></td>
+                <td>Multiple Shooting (arXiv:2612.27954)</td>
+                <td class="num">27/27</td>
+                <td><strong>3.7×</strong> lower obstacle error & <strong>8×</strong> lower grad norm vs SS-GD; only pendulum stabilizer</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="p1" class="panel">
+      <div class="card">
+        <h2>1. LeWorldModel (LeWM) — SIGReg Stability & Physical Surprise</h2>
+        <div class="meta">Repo: <a href="https://github.com/drmysore/lewm-control-anomaly-lab">drmysore/lewm-control-anomaly-lab</a> · Paper: arXiv:2603.19312 · 14/14 tests</div>
+        <table>
+          <thead><tr><th>Model</th><th>Mean Std</th><th>Probe R²</th><th>CEM Success</th><th>VoE Anomaly AUROC</th></tr></thead>
+          <tbody>
+            <tr><td><strong>LeWM (SIGReg λ=0.06)</strong></td><td class="num">0.9321</td><td class="num">0.9608</td><td class="num">100.0%</td><td class="num">0.9100</td></tr>
+            <tr><td>Unregularized JEPA (λ=0)</td><td class="num">0.0038</td><td class="num">0.2747</td><td class="num">15.0%</td><td class="num">0.4450</td></tr>
+            <tr><td>Random Policy</td><td class="num">—</td><td class="num">—</td><td class="num">5.0%</td><td class="num">—</td></tr>
+          </tbody>
+        </table>
+        <div class="plots">
+          <div class="plot-box"><img src="assets/training_and_collapse.png" alt="LeWM training and collapse" /><div class="plot-cap">SIGReg prevents 245× amplitude collapse and preserves structured spatial geometry.</div></div>
+          <div class="plot-box"><img src="assets/planning_and_surprise.png" alt="LeWM planning and surprise" /><div class="plot-cap">Closed-loop latent CEM rollouts and Violation-of-Expectation anomaly ROC curves.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="p2" class="panel">
+      <div class="card">
+        <h2>2. Counterfactual World Models — Zero-Retraining "What If?"</h2>
+        <div class="meta">Repo: <a href="https://github.com/drmysore/counterfactual-jepa-whatif">drmysore/counterfactual-jepa-whatif</a> · Paper: arXiv:2611.24778 · 17/17 tests</div>
+        <table>
+          <thead><tr><th>Environment</th><th>Factual JEPA R²</th><th>Counterfactual JEPA R²</th><th>Hindsight Success (Oracle → CF-JEPA)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>BoatCurrentEnv</strong> (additive current)</td><td class="num">0.3598</td><td class="num"><strong>0.9633</strong></td><td class="num">9.2% → <strong>56.7%</strong></td></tr>
+            <tr><td><strong>DroneWindEnv</strong> (wind gust + drag)</td><td class="num">0.6353</td><td class="num"><strong>0.9924</strong></td><td class="num">30.0% → <strong>97.5%</strong></td></tr>
+            <tr><td>MultiplicativeDisturbance (violation)</td><td class="num">0.6210</td><td class="num">0.2890</td><td class="num">Predicted failure mode confirmed</td></tr>
+          </tbody>
+        </table>
+        <div class="plots">
+          <div class="plot-box"><img src="assets/counterfactual_r2_and_scaling.png" alt="Counterfactual R2 and scaling" /><div class="plot-cap">Counterfactual R² across additive vs multiplicative regimes and O(h²) scaling slope (1.93).</div></div>
+          <div class="plot-box"><img src="assets/hindsight_planning_trajectories.png" alt="Hindsight trajectories" /><div class="plot-cap">Observed vs counterfactual trajectories and 91% Bad Decision vs Bad Luck attribution.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="p3" class="panel">
+      <div class="card">
+        <h2>3. H-JEPA — 3-Level Hierarchical Visual Planning</h2>
+        <div class="meta">Repo: <a href="https://github.com/drmysore/hjepa-hierarchical-planner">drmysore/hjepa-hierarchical-planner</a> · Paper: arXiv:2610.06805 · 17/17 tests</div>
+        <table>
+          <thead><tr><th>Architecture</th><th>Short</th><th>Medium (1 Door)</th><th>Long (2 Doors)</th><th>Overall</th><th>Final Dist</th></tr></thead>
+          <tbody>
+            <tr><td>1-Level Flat JEPA (Δt=1)</td><td class="num">80.0%</td><td class="num">70.0%</td><td class="num">10.0%</td><td class="num">53.3%</td><td class="num">0.2301</td></tr>
+            <tr><td>2-Level H-JEPA (Δt∈{1,4})</td><td class="num">100.0%</td><td class="num">90.0%</td><td class="num">50.0%</td><td class="num">80.0%</td><td class="num">0.1674</td></tr>
+            <tr><td><strong>3-Level H-JEPA (Δt∈{1,4,12})</strong></td><td class="num"><strong>100.0%</strong></td><td class="num">80.0%</td><td class="num"><strong>70.0%</strong></td><td class="num"><strong>83.3%</strong></td><td class="num"><strong>0.1343</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="plots">
+          <div class="plot-box"><img src="assets/hierarchy_vs_flat.png" alt="H-JEPA vs Flat" /><div class="plot-cap">Long-horizon gains and cross-room success vs compute efficiency sweep.</div></div>
+          <div class="plot-box"><img src="assets/subgoal_trajectories.png" alt="Subgoal trajectories" /><div class="plot-cap">Top-down hierarchical subgoal waypoints traversing narrow doorways under distractors.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="p4" class="panel">
+      <div class="card">
+        <h2>4. JEPA Planner Benchmark — Multiple Shooting vs. GD & CEM</h2>
+        <div class="meta">Repo: <a href="https://github.com/drmysore/jepa-planner-benchmark">drmysore/jepa-planner-benchmark</a> · Paper: arXiv:2612.27954 · 27/27 tests</div>
+        <table>
+          <thead><tr><th>Planner (H = 30)</th><th>Reach2D</th><th>ObstacleAvoid2D (Err)</th><th>PendulumSwingUp (Err)</th><th>Latency / step</th></tr></thead>
+          <tbody>
+            <tr><td>Random Shooting</td><td class="num">75.0%</td><td class="num">12.5% (0.773)</td><td class="num">0.0% (2.768)</td><td class="num">0.33 ms</td></tr>
+            <tr><td>CEM</td><td class="num">87.5%</td><td class="num">50.0% (0.482)</td><td class="num">0.0% (2.393)</td><td class="num">2.04 ms</td></tr>
+            <tr><td>Single-Shooting GD</td><td class="num">100.0%</td><td class="num">0.0% (0.870)</td><td class="num">0.0% (1.991)</td><td class="num">12.57 ms</td></tr>
+            <tr><td><strong>Multiple Shooting (ALM)</strong></td><td class="num">50.0% (87.5% @H20)</td><td class="num"><strong>50.0% (0.235)</strong></td><td class="num"><strong>12.5% (1.892)</strong></td><td class="num">13.99 ms</td></tr>
+          </tbody>
+        </table>
+        <div class="plots">
+          <div class="plot-box"><img src="assets/planner_horizon_scaling.png" alt="Planner horizon scaling" /><div class="plot-cap">Horizon scaling across H ∈ {6, 12, 20, 30} on Reach2D, ObstacleAvoid2D, and PendulumSwingUp.</div></div>
+          <div class="plot-box"><img src="assets/pareto_and_trajectories.png" alt="Pareto and trajectories" /><div class="plot-cap">Accuracy vs latency Pareto frontier and barrier-avoidance / swing-up rollouts.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      MIT Licensed · Built by <a href="https://github.com/drmysore">drmysore</a> · Reproducing &amp; extending AMI Labs 2026 World Models research.
+    </footer>
+  </div>
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+{
+  "config": {
+    "seed": 42,
+    "latent_dim": 32,
+    "sigreg_weight_lewm": 0.06,
+    "sigreg_slices": 64,
+    "train_episodes": 130,
+    "val_episodes": 30,
+    "episode_length": 18,
+    "train_horizon": 3,
+    "epochs": 22,
+    "cem_horizon": 12,
+    "cem_samples": 160,
+    "cem_iters": 5,
+    "anomaly_episodes_per_type": 30,
+    "runtime_seconds": 64.61
+  },
+  "latent_health": {
+    "lewm_sigreg": {
+      "mean_std": 0.93206,
+      "effective_rank": 20.649,
+      "val_pred_mse": 0.15036,
+      "val_sigreg_stat": 14.5182,
+      "collapsed": false
+    },
+    "unregularized_jepa": {
+      "mean_std": 0.003813,
+      "effective_rank": 29.894,
+      "val_pred_mse": 3.2e-05,
+      "val_sigreg_stat": 206.6185,
+      "collapsed": true
+    }
+  },
+  "linear_probe": {
+    "lewm_sigreg": {
+      "r2": 0.9608,
+      "r2_x": 0.97465,
+      "r2_y": 0.94696,
+      "mean_l2_error": 0.04458
+    },
+    "unregularized_jepa": {
+      "r2": 0.27473,
+      "r2_x": 0.22419,
+      "r2_y": 0.32527,
+      "mean_l2_error": 0.22814
+    }
+  },
+  "planning": {
+    "lewm_cem": {
+      "num_tasks": 20.0,
+      "success_rate": 1.0,
+      "same_room_success_rate": 1.0,
+      "cross_room_success_rate": 1.0,
+      "mean_initial_distance": 0.5172,
+      "mean_final_distance": 0.0992
+    },
+    "random_baseline": {
+      "num_tasks": 20.0,
+      "success_rate": 0.05,
+      "same_room_success_rate": 0.0833,
+      "cross_room_success_rate": 0.0,
+      "mean_initial_distance": 0.5172,
+      "mean_final_distance": 0.5093
+    },
+    "unregularized_jepa_cem": {
+      "num_tasks": 20.0,
+      "success_rate": 0.15,
+      "same_room_success_rate": 0.25,
+      "cross_room_success_rate": 0.0,
+      "mean_initial_distance": 0.5172,
+      "mean_final_distance": 0.462
+    }
+  },
+  "anomaly_detection": {
+    "lewm_auroc": {
+      "teleport": 1.0,
+      "freeze": 0.7711,
+      "reverse": 0.8689,
+      "wall_phase": 1.0,
+      "overall": 0.91
+    },
+    "unregularized_jepa_auroc": {
+      "teleport": 0.5611,
+      "freeze": 0.3967,
+      "reverse": 0.5267,
+      "wall_phase": 0.2956,
+      "overall": 0.445
+    },
+    "lewm_mean_surprise": {
+      "normal": 3.4937,
+      "teleport": 7.7748,
+      "freeze": 4.2976,
+      "reverse": 5.5478,
+      "wall_phase": 7.9938
+    }
+  }
+}
