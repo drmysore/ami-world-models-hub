@@ -83,25 +83,26 @@
   <div class="container">
     <header class="hero">
       <div class="badge-row">
-        <span class="badge">AMI Labs 2026 Research Line</span>
-        <span class="badge green">75 / 75 Pytest Passing</span>
+        <span class="badge">AMI Labs &amp; Beyond-JEPA 2026</span>
+        <span class="badge green">200 / 200 Pytest Passing</span>
         <span class="badge">PyTorch · Raw Pixels · CPU Reproducible</span>
       </div>
-      <h1>AMI Labs JEPA World Models Portfolio</h1>
+      <h1>AMI Labs &amp; Beyond-JEPA World Models Portfolio</h1>
       <p class="subtitle">
-        Reproducible implementations, ablations, and empirical benchmarks across four flagship AMI Labs world-model pillars by <strong>drmysore</strong>:
-        LeWorldModel (<code>SIGReg</code>), Counterfactual World Models, H-JEPA Hierarchical Planning, and Augmented Lagrangian Multiple Shooting.
+        Reproducible implementations, ablations, and empirical benchmarks across five flagship 2026 world-model pillars by <strong>drmysore</strong>:
+        LeWorldModel (<code>SIGReg</code>), Counterfactual World Models, H-JEPA, Augmented Lagrangian Multiple Shooting, and our unified <strong>Beyond-JEPA (<code>OmniFlow-WM</code>)</strong> architecture.
       </p>
       <div class="kpi-grid">
-        <div class="kpi"><div class="val">100.0%</div><div class="lbl">LeWM Visual CEM Planning</div></div>
+        <div class="kpi"><div class="val">14.1× Lower</div><div class="lbl">OmniFlow-WM OOD Rollout MSE</div></div>
+        <div class="kpi"><div class="val">100% vs 12.5%</div><div class="lbl">OmniFlow-WM Safe Planning</div></div>
+        <div class="kpi"><div class="val">0.46% vs 100%</div><div class="lbl">MoP-JEPA Midpoint Collapse</div></div>
         <div class="kpi"><div class="val">0.992 R²</div><div class="lbl">Counterfactual Residual Reuse</div></div>
-        <div class="kpi"><div class="val">7× Gain</div><div class="lbl">H-JEPA 2-Doorway (10% → 70%)</div></div>
-        <div class="kpi"><div class="val">3.7× Lower</div><div class="lbl">Multiple Shooting Obstacle Error</div></div>
       </div>
     </header>
 
     <nav class="tabs" role="tablist">
       <button class="tab active" onclick="showTab('overview', this)">Overview</button>
+      <button class="tab" onclick="showTab('p5', this)">★ Beyond-JEPA &amp; OmniFlow-WM</button>
       <button class="tab" onclick="showTab('p1', this)">1. LeWorldModel (SIGReg)</button>
       <button class="tab" onclick="showTab('p2', this)">2. Counterfactual JEPA</button>
       <button class="tab" onclick="showTab('p3', this)">3. H-JEPA Hierarchy</button>
@@ -110,13 +111,19 @@
 
     <section id="overview" class="panel active">
       <div class="card">
-        <h2>Four-Repository Summary Matrix</h2>
+        <h2>Five-Pillar Research Summary Matrix</h2>
         <div style="overflow-x:auto;">
           <table>
             <thead>
               <tr><th>Repository</th><th>Paper Basis</th><th>Tests</th><th>Key Measured Outcome</th></tr>
             </thead>
             <tbody>
+              <tr>
+                <td><a href="https://github.com/drmysore/jepa-frontier-research-2026"><strong>jepa-frontier-research-2026</strong></a></td>
+                <td>Beyond-JEPA &amp; OmniFlow-WM (Flow / S / MoP / SG / Fork / C-JEPA)</td>
+                <td class="num">125/125</td>
+                <td><strong>5.9×</strong> multimodal, <strong>14.1×</strong> OOD MSE, <strong>6.0×</strong> h=8 drift, <strong>100% vs 12.5%</strong> planning, <strong>0.990</strong> AUROC</td>
+              </tr>
               <tr>
                 <td><a href="https://github.com/drmysore/lewm-control-anomaly-lab">lewm-control-anomaly-lab</a></td>
                 <td>LeWorldModel (arXiv:2603.19312)</td>
@@ -221,6 +228,45 @@
           <div class="plot-box"><img src="assets/planner_horizon_scaling.png" alt="Planner horizon scaling" /><div class="plot-cap">Horizon scaling across H ∈ {6, 12, 20, 30} on Reach2D, ObstacleAvoid2D, and PendulumSwingUp.</div></div>
           <div class="plot-box"><img src="assets/pareto_and_trajectories.png" alt="Pareto and trajectories" /><div class="plot-cap">Accuracy vs latency Pareto frontier and barrier-avoidance / swing-up rollouts.</div></div>
         </div>
+      </div>
+    </section>
+
+    <section id="p5" class="panel">
+      <div class="card">
+        <h2>★ Wave 4 Beyond-JEPA &amp; Original <code>OmniFlow-WM</code></h2>
+        <div class="meta">Repo: <a href="https://github.com/drmysore/jepa-frontier-research-2026">drmysore/jepa-frontier-research-2026</a> · Modules: Flow-JEPA, S-JEPA, MoP-JEPA, SG-JEPA, Fork-JEPA, Causal-JEPA, OmniFlow-WM · 125/125 tests</div>
+        <p style="color:var(--muted);font-size:14px;margin-top:0;">
+          Parameter-matched (<code>~21.4K</code> params) 4-axis ablation proving our unified <strong>OmniFlow-WM</strong> (Rectified-Flow + Semigroup Composition + Fork-Action Contrast + SIGReg + Risk-Sensitive Epistemic MPPI) strictly dominates standard Deterministic JEPA / LeWM across multimodal branching, OOD visual distractors, long-horizon safe planning, and calibrated epistemic uncertainty.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Model (~21.4K params)</th>
+              <th>Multimodal Err (↓)</th>
+              <th>OOD Rollout MSE (↓)</th>
+              <th>OOD Probe R² (↑)</th>
+              <th>LRC Drift h=8 (↓)</th>
+              <th>Plan Success (↑)</th>
+              <th>Hazard Avoid (↑)</th>
+              <th>OOD AUROC (↑)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>DeterministicJEPA (LeWM+SIGReg)</td><td class="num">1.3005</td><td class="num">0.9155</td><td class="num">-0.046</td><td class="num">0.5445</td><td class="num">12.5%</td><td class="num">50.0%</td><td class="num">0.9188</td></tr>
+            <tr><td>OmniFlow-NoSG (w/o Semigroup)</td><td class="num">0.2222</td><td class="num">0.1474</td><td class="num">0.611</td><td class="num">0.2142</td><td class="num">62.5%</td><td class="num">50.0%</td><td class="num">0.9891</td></tr>
+            <tr><td>OmniFlow-NoFork (w/o Fork Contrast)</td><td class="num">0.3143</td><td class="num">0.2474</td><td class="num">-4.292</td><td class="num">0.1615</td><td class="num">12.5%</td><td class="num">62.5%</td><td class="num">0.9970</td></tr>
+            <tr><td><strong>OmniFlow-WM (Full Beyond-JEPA)</strong></td><td class="num"><strong>0.2214 (5.9×)</strong></td><td class="num"><strong>0.0649 (14.1×)</strong></td><td class="num"><strong>0.734</strong></td><td class="num"><strong>0.0908 (6.0×)</strong></td><td class="num"><strong>100.0% (8×)</strong></td><td class="num"><strong>100.0% (2×)</strong></td><td class="num"><strong>0.9896</strong></td></tr>
+          </tbody>
+        </table>
+        <h3 style="margin-top:20px;font-size:1.05rem;">Standalone Late-2026 Beyond-JEPA Mechanism Benchmarks</h3>
+        <table>
+          <thead><tr><th>Architecture</th><th>Paper</th><th>Deterministic JEPA / LeWM</th><th>Beyond-JEPA Measured Gain</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Flow-JEPA</strong></td><td>arXiv:2608.29029</td><td class="num">OOD R² 0.541 · OOD CEM 68.8%</td><td class="num"><strong>OOD R² 0.845 · OOD CEM 81.3% · 1.62× lower OOD MSE · 3.20× ODE scaling</strong></td></tr>
+            <tr><td><strong>S-JEPA / MoP-JEPA</strong></td><td>arXiv:2611.09302 / 2607.05238</td><td class="num">100.0% collapse · 1.181 Chamfer</td><td class="num"><strong>0.46% collapse (MoP) · 14.5× lower Chamfer (0.081) · 100% coverage · 1.000 AUROC</strong></td></tr>
+            <tr><td><strong>Semigroup + Fork-JEPA</strong></td><td>arXiv:2609.10464 / Meta Nov '26</td><td class="num">h=8 drift 0.885 · Action acc 89.8%</td><td class="num"><strong>3.06× lower h=8 drift (0.289) · 8.03× composition gap · 97.3% action ranking</strong></td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 

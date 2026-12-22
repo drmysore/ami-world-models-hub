@@ -2,24 +2,25 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C.svg)](https://pytorch.org/)
-[![Tests](https://img.shields.io/badge/Tests-75%2F75%20Passing-2ea44f.svg)](#repository-suite)
-[![Focus](https://img.shields.io/badge/Focus-JEPA%20World%20Models-6366f1.svg)](#scientific-findings)
+[![Tests](https://img.shields.io/badge/Tests-200%2F200%20Passing-2ea44f.svg)](#repository-suite)
+[![Focus](https://img.shields.io/badge/Focus-JEPA%20%26%20Beyond--JEPA%20World%20Models-6366f1.svg)](#scientific-findings)
 
-An end-to-end, reproducible engineering and experimental portfolio implementing, reproducing, and extending **AMI Labs' (Advanced Machine Intelligence Labs) 2026 JEPA world-model research stack**—from pixel-level representation stability (`SIGReg`) and physical anomaly detection to counterfactual hindsight reasoning, hierarchical subgoal planning, and gradient-based Multiple Shooting optimization.
+An end-to-end, reproducible engineering and experimental portfolio implementing, reproducing, and extending **AMI Labs' (Advanced Machine Intelligence Labs) 2026 JEPA & Beyond-JEPA world-model research stack**—from pixel-level representation stability (`SIGReg`) and physical anomaly detection to counterfactual hindsight reasoning, hierarchical subgoal planning, Augmented Lagrangian Multiple Shooting, and our unified **`OmniFlow-WM`** architecture overcoming deterministic JEPA's four failure modes.
 
-Every number in this hub comes directly from real PyTorch training and evaluation runs (75/75 automated `pytest` checks passing, zero mocked metrics, single-thread CPU reproducible).
+Every number in this hub comes directly from real PyTorch training and evaluation runs (75 AMI Labs core tests + 125 `jepa-frontier-research-2026` tests = **200/200 automated `pytest` checks passing**, zero mocked metrics, single-thread CPU reproducible).
 
 ---
 
 ## Repository Suite
 
-| # | Repository | AMI Labs Research Line | Core Capability | Tests | Headline Result |
+| # | Repository | Research Line | Core Capability | Tests | Headline Result |
 |:-:|:---|:---|:---|:-:|:---|
 | **1** | [`lewm-control-anomaly-lab`](https://github.com/drmysore/lewm-control-anomaly-lab) | **LeWorldModel (LeWM)** *(arXiv:2603.19312)* | 2-loss end-to-end JEPA (`SIGReg`), latent CEM planning, physical surprise VoE detector | 14/14 | **100.0%** visual planning success; **0.910 AUROC** anomaly detection; **0.961** probe $R^2$ (vs. `0.275` collapsed JEPA) |
 | **2** | [`counterfactual-jepa-whatif`](https://github.com/drmysore/counterfactual-jepa-whatif) | **Counterfactual World Models** *(arXiv:2611.24778)* | Zero-retraining residual reuse, hindsight planning, Bad Decision vs. Bad Luck attribution | 17/17 | Counterfactual $R^2$: **0.963** Boat / **0.992** Drone (vs. `0.360` / `0.635` factual); **$O(h^2)$ slope = `1.93`**; **97.5%** drone hindsight planning |
 | **3** | [`hjepa-hierarchical-planner`](https://github.com/drmysore/hjepa-hierarchical-planner) | **H-JEPA** *(arXiv:2610.06805)* | 3-level multi-timescale ($\Delta t \in \{1,4,12\}$) subgoal hierarchy with visual distractors | 17/17 | Long-horizon 2-doorway success: **10.0% (Flat) → 50.0% (2-Lvl) → 70.0% (3-Lvl)**; **99.0%+** distractor invariance |
 | **4** | [`jepa-planner-benchmark`](https://github.com/drmysore/jepa-planner-benchmark) | **Multiple Shooting for World Models** *(arXiv:2612.27954)* | ALM Multiple Shooting vs. Single-Shooting GD vs. CEM vs. Random across 3 tasks & 4 horizons | 27/27 | **3.7× lower error** than Single-Shooting GD on `ObstacleAvoid2D` (`0.235` vs. `0.870`), **8× lower gradient norm**, only planner to stabilize `PendulumSwingUp` |
-| **5** | [`ami-world-models-hub`](https://github.com/drmysore/ami-world-models-hub) | **Portfolio Hub & Public Arena** | Unified cross-project analysis, GitHub Pages showcase (`docs/`), and technical write-ups (`publish/`) | — | Unified visual showcase, live static site, and ready-to-publish community launch kit |
+| **5** | [`jepa-frontier-research-2026`](https://github.com/drmysore/jepa-frontier-research-2026) | **Wave 4 Beyond-JEPA & `OmniFlow-WM`** *(Flow / S / MoP / SG / Fork / Causal-JEPA)* | Rectified-Flow trajectories, Hard-WTA MoP, Semigroup associativity, Fork contrast, Risk-Sensitive Epistemic MPPI | 125/125 | **`OmniFlow-WM`** beats param-matched Det-JEPA on all 4 axes: **5.9×** multimodal, **14.1×** OOD MSE, **6.0×** `h=8` drift, **100% vs 12.5%** planning, **0.990** OOD AUROC |
+| **6** | [`ami-world-models-hub`](https://github.com/drmysore/ami-world-models-hub) | **Portfolio Hub & Public Arena** | Unified cross-project analysis, GitHub Pages showcase (`docs/`), and technical write-ups (`publish/`) | — | Unified visual showcase, live static site, and ready-to-publish community launch kit |
 
 ---
 
@@ -63,6 +64,15 @@ Unrolling a learned latent predictor over long horizons ($H = 20\text{–}30$) c
 
 ![Planner Horizon Scaling](docs/assets/planner_horizon_scaling.png)
 ![Pareto and Trajectories](docs/assets/pareto_and_trajectories.png)
+
+---
+
+### 5. Going Beyond Deterministic JEPA (`jepa-frontier-research-2026` — Wave 4 & `OmniFlow-WM`)
+Standard 1-step deterministic JEPA world models suffer from four structural failure modes: **multimodal mean collapse** (*The JEPA Paradox*, `arXiv:2607.23531`), **OOD visual distractor degradation**, **long-horizon rollout drift**, and **zero epistemic uncertainty / test-time compute scaling**. Wave 4 implements **Flow-JEPA** (`arXiv:2608.29029`), **S-JEPA** (`arXiv:2611.09302`), **MoP-JEPA** (`arXiv:2607.05238`), **Semigroup-JEPA** (`arXiv:2609.10464`), **Fork-JEPA**, **Causal-JEPA** (`arXiv:2602.11389`), and our unified **`OmniFlow-WM`** (`data/beyond_jepa_metrics.json`):
+- **Defeating Multimodal Mean Collapse (`MoP-JEPA` / `S-JEPA`):** Invalid-midpoint rate drops from `100.0%` (Deterministic JEPA) to **`3.52%`** (`S-JEPA`) and **`0.46%`** (`MoP-JEPA`, **`14.5×`** lower Chamfer error `1.1809 → 0.0814`, `100%` mode coverage, `1.000` OOD AUROC).
+- **OOD Visual Robustness (`Flow-JEPA`):** Raises OOD linear probe $R^2$ from `0.541` to **`0.845`**, cuts OOD rollout MSE **`1.62×`** (`0.306 → 0.189`), lifts OOD CEM planning from `68.8%` to **`81.3%`**, and scales monotonically with ODE steps (`N=1 → 8`, **3.20×** lower clean MSE).
+- **Long-Horizon Associativity & Action Attribution (`SG-JEPA` + `Fork-JEPA`):** Cuts `h=8` LRC drift **`3.06×`** (`0.885 → 0.289`), cuts direct-vs-1-step gap **`8.03×`**, and lifts counterfactual action ranking under distractors from `89.84%` to **`97.27%`**.
+- **Unified `OmniFlow-WM` (Parameter-Matched ~21.4K vs 21.2K Det-JEPA):** Simultaneously achieves **`5.9×`** lower multimodal error (`1.3005 → 0.2214`), **`14.1×`** lower OOD rollout MSE (`0.9155 → 0.0649`), **`6.0×`** lower `h=8` LRC drift (`0.5445 → 0.0908`), **`100.0%` vs `12.5%`** planning success, **`100.0%` vs `50.0%`** stochastic hazard avoidance, **`0.990`** OOD anomaly AUROC, and **`4.69×`** test-time particle scaling (`K=1 → 8`).
 
 ---
 
