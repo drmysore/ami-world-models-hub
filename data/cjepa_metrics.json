@@ -1,0 +1,186 @@
+{
+  "metadata": {
+    "seed": 42,
+    "total_runtime_seconds": 86.33,
+    "train_episodes": 160,
+    "test_episodes": 36,
+    "counterfactual_queries": 60,
+    "mpc_tasks": 12,
+    "object_tokens_per_frame": 4,
+    "patch_tokens_per_frame": 64,
+    "token_reduction_percent": 93.75,
+    "mpc_latency_speedup_x": 3.3
+  },
+  "slot_encoder": {
+    "train_position_probe_r2": 0.9984,
+    "test_position_probe_r2": 0.9983,
+    "final_recon_mse": 0.02034,
+    "patch_final_recon_mse": 0.01295,
+    "presence_when_present": 0.9994,
+    "presence_when_removed": 0.0477
+  },
+  "training_final_losses": {
+    "cjepa_pred_mse": 0.00149,
+    "cjepa_sigreg": 0.09463,
+    "unmasked_pred_mse": 0.00102,
+    "unmasked_sigreg": 0.10014,
+    "patch_pred_mse": 0.01084,
+    "patch_sigreg": 0.82281
+  },
+  "counterfactual_interventions": {
+    "cjepa": {
+      "cf_outcome_accuracy": 0.9166666666666666,
+      "pair_causal_accuracy": 0.48333333333333334,
+      "masked_cf_outcome_accuracy": 0.85,
+      "masked_cf_disp_r2": 0.08192351857695268,
+      "cf_disp_r2": 0.40714708308271697,
+      "cf_final_pos_r2": 0.9421198419753727,
+      "causal_effect_delta_r2": 0.012890057104837038,
+      "cf_final_pos_rmse": 0.042936187237501144,
+      "family_accuracy": {
+        "relay_removal": 0.75,
+        "blocker_removal": 1.0,
+        "distractor_invariance": 1.0
+      },
+      "slot_presence_when_present": 0.9994403660297394,
+      "slot_presence_when_removed": 0.04773299085597197,
+      "n_queries": 60
+    },
+    "unmasked_object_jepa": {
+      "cf_outcome_accuracy": 0.7833333333333333,
+      "pair_causal_accuracy": 0.43333333333333335,
+      "masked_cf_outcome_accuracy": 0.6666666666666666,
+      "masked_cf_disp_r2": -0.27019654757843825,
+      "cf_disp_r2": 0.11758693934785203,
+      "cf_final_pos_r2": 0.9181917066014743,
+      "causal_effect_delta_r2": -0.05780290256150544,
+      "cf_final_pos_rmse": 0.051045481115579605,
+      "family_accuracy": {
+        "relay_removal": 0.5,
+        "blocker_removal": 0.85,
+        "distractor_invariance": 1.0
+      },
+      "slot_presence_when_present": 0.9994403660297394,
+      "slot_presence_when_removed": 0.04773299085597197,
+      "n_queries": 60
+    }
+  },
+  "dynamics_prediction": {
+    "cjepa": {
+      "collision_latent_mse": 0.0006140190188011344,
+      "free_motion_latent_mse": 0.0005322755186866476,
+      "collision_pos_mse": 0.00042614939766127014,
+      "free_motion_pos_mse": 0.00041264825160717867,
+      "collision_pos_rmse": 0.020643386293466248,
+      "free_motion_pos_rmse": 0.02031374538599858,
+      "masked_collision_latent_mse": 0.000859975731392466,
+      "masked_collision_pos_mse": 0.0005995553486064961,
+      "masked_collision_pos_rmse": 0.024485819337046823,
+      "masked_collision_pos_r2": 0.9794668620522125,
+      "masked_collision_disp_r2": 0.5105465671280004,
+      "n_collision_windows": 118,
+      "n_free_windows": 170,
+      "mean_collision_attention": [
+        [
+          0.45777449011802673,
+          0.20694996416568756,
+          0.17156574130058289,
+          0.16370977461338043
+        ],
+        [
+          0.21653728187084198,
+          0.44891247153282166,
+          0.14972534775733948,
+          0.1848248839378357
+        ],
+        [
+          0.20850366353988647,
+          0.16371919214725494,
+          0.4774121046066284,
+          0.150364950299263
+        ],
+        [
+          0.1865990161895752,
+          0.1991463154554367,
+          0.14542070031166077,
+          0.46883395314216614
+        ]
+      ],
+      "off_diagonal_attention_share": 0.536766767501831
+    },
+    "unmasked_object_jepa": {
+      "collision_latent_mse": 0.0005958167341798228,
+      "free_motion_latent_mse": 0.0004629863280998132,
+      "collision_pos_mse": 0.0004193192717601482,
+      "free_motion_pos_mse": 0.0003520945062465377,
+      "collision_pos_rmse": 0.020477286728474264,
+      "free_motion_pos_rmse": 0.01876418147019842,
+      "masked_collision_latent_mse": 0.001784274171444911,
+      "masked_collision_pos_mse": 0.001493058788937406,
+      "masked_collision_pos_rmse": 0.03864011890428659,
+      "masked_collision_pos_r2": 0.9321882385046385,
+      "masked_collision_disp_r2": -0.6164455495015155,
+      "n_collision_windows": 118,
+      "n_free_windows": 170,
+      "mean_collision_attention": [
+        [
+          0.3463455140590668,
+          0.23012003302574158,
+          0.2214578092098236,
+          0.20207668840885162
+        ],
+        [
+          0.22639289498329163,
+          0.3565720021724701,
+          0.1984611600637436,
+          0.21857379376888275
+        ],
+        [
+          0.23324239253997803,
+          0.20936177670955658,
+          0.3597705662250519,
+          0.19762519001960754
+        ],
+        [
+          0.21061958372592926,
+          0.22780875861644745,
+          0.19590072333812714,
+          0.3656708300113678
+        ]
+      ],
+      "off_diagonal_attention_share": 0.6429101824760437
+    }
+  },
+  "mpc_control": {
+    "cjepa": {
+      "tokens_per_frame": 4.0,
+      "success_rate": 0.8333333333333334,
+      "mean_initial_dist": 0.1672315994898478,
+      "mean_final_dist": 0.08239382629593213,
+      "mean_progress": 0.08483777319391568,
+      "mean_latency_ms_per_step": 20.44606202069114,
+      "median_latency_ms_per_step": 19.553897000150755,
+      "n_tasks": 12.0
+    },
+    "unmasked_object_jepa": {
+      "tokens_per_frame": 4.0,
+      "success_rate": 0.5,
+      "mean_initial_dist": 0.1672315994898478,
+      "mean_final_dist": 0.09986818364510934,
+      "mean_progress": 0.06736341584473848,
+      "mean_latency_ms_per_step": 19.770228895879427,
+      "median_latency_ms_per_step": 19.619037999291322,
+      "n_tasks": 12.0
+    },
+    "patch_token_jepa": {
+      "tokens_per_frame": 64.0,
+      "success_rate": 0.25,
+      "mean_initial_dist": 0.1672315994898478,
+      "mean_final_dist": 0.14091883320361376,
+      "mean_progress": 0.026312766286234062,
+      "mean_latency_ms_per_step": 67.39448034376967,
+      "median_latency_ms_per_step": 66.69311600035144,
+      "n_tasks": 12.0
+    }
+  }
+}

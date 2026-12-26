@@ -1,0 +1,173 @@
+{
+  "config": {
+    "seed": 42,
+    "image_size": 32,
+    "latent_dim": 32,
+    "intent_dim": 16,
+    "train_trajectories": 220,
+    "train_horizon": 52,
+    "val_trajectories": 48,
+    "eval_tasks_per_tier": 8,
+    "runtime_seconds": {
+      "world_model_train": 27.44,
+      "intent_module_train": 15.0,
+      "total_pipeline": 78.35
+    }
+  },
+  "world_model": {
+    "train_final": {
+      "total_loss": 0.180563,
+      "fwd_mse": 0.006977,
+      "bwd_mse": 0.007576,
+      "cycle_mse": 0.000667,
+      "multistep_mse": 0.020569,
+      "sigreg": 0.077627,
+      "latent_total": 0.025523,
+      "fwd_roll_mse": 0.011642,
+      "bwd_roll_mse": 0.01358
+    },
+    "eval": {
+      "forward_1step_mse": 0.003422,
+      "backward_1step_mse": 0.003745,
+      "cycle_consistency_mse": 0.0007,
+      "cycle_error_free_space": 0.000725,
+      "cycle_error_wall_collision": 0.000759,
+      "forward_8step_mse": 0.01671,
+      "backward_8step_mse": 0.020789,
+      "forward_16step_mse": 0.038181,
+      "bidirectional_16step_midpoint_mse": 0.034359,
+      "frozen_probe_r2": 0.99745,
+      "frozen_probe_rmse": 0.03046,
+      "latent_mean_std": 0.7967
+    }
+  },
+  "intent_module": {
+    "train_final": {
+      "intent_total_loss": 0.089097,
+      "action_mse": 0.086224,
+      "wm_align_mse": 0.010591,
+      "intent_smooth": 0.011294
+    }
+  },
+  "planners": {
+    "Random": {
+      "short": {
+        "success_rate": 0.0,
+        "final_distance_mean": 0.6352,
+        "final_distance_std": 0.2944,
+        "mean_steps": 16.0,
+        "latency_ms_per_plan": 0.0301
+      },
+      "medium": {
+        "success_rate": 0.0,
+        "final_distance_mean": 0.8994,
+        "final_distance_std": 0.1574,
+        "mean_steps": 32.0,
+        "latency_ms_per_plan": 0.0288
+      },
+      "long": {
+        "success_rate": 0.0,
+        "final_distance_mean": 1.7078,
+        "final_distance_std": 0.29,
+        "mean_steps": 50.0,
+        "latency_ms_per_plan": 0.0275
+      },
+      "overall": {
+        "success_rate": 0.0,
+        "final_distance_mean": 1.0808,
+        "latency_ms_per_plan": 0.0288
+      }
+    },
+    "ForwardCEM": {
+      "short": {
+        "success_rate": 0.625,
+        "final_distance_mean": 0.3552,
+        "final_distance_std": 0.3336,
+        "mean_steps": 11.0,
+        "latency_ms_per_plan": 35.7393
+      },
+      "medium": {
+        "success_rate": 0.5,
+        "final_distance_mean": 0.4263,
+        "final_distance_std": 0.2658,
+        "mean_steps": 28.5,
+        "latency_ms_per_plan": 35.3822
+      },
+      "long": {
+        "success_rate": 0.375,
+        "final_distance_mean": 0.5623,
+        "final_distance_std": 0.473,
+        "mean_steps": 45.75,
+        "latency_ms_per_plan": 36.3154
+      },
+      "overall": {
+        "success_rate": 0.5,
+        "final_distance_mean": 0.4479,
+        "latency_ms_per_plan": 35.8123
+      }
+    },
+    "BidirectionalMeet": {
+      "short": {
+        "success_rate": 0.5,
+        "final_distance_mean": 0.3912,
+        "final_distance_std": 0.297,
+        "mean_steps": 11.12,
+        "latency_ms_per_plan": 38.6609
+      },
+      "medium": {
+        "success_rate": 0.375,
+        "final_distance_mean": 0.6942,
+        "final_distance_std": 0.4948,
+        "mean_steps": 29.12,
+        "latency_ms_per_plan": 42.2713
+      },
+      "long": {
+        "success_rate": 0.875,
+        "final_distance_mean": 0.3663,
+        "final_distance_std": 0.4011,
+        "mean_steps": 41.0,
+        "latency_ms_per_plan": 42.1071
+      },
+      "overall": {
+        "success_rate": 0.5833,
+        "final_distance_mean": 0.4839,
+        "latency_ms_per_plan": 41.0131
+      }
+    },
+    "SearchFreeIntent": {
+      "short": {
+        "success_rate": 1.0,
+        "final_distance_mean": 0.1778,
+        "final_distance_std": 0.0216,
+        "mean_steps": 7.25,
+        "latency_ms_per_plan": 0.5087
+      },
+      "medium": {
+        "success_rate": 0.625,
+        "final_distance_mean": 0.4547,
+        "final_distance_std": 0.3446,
+        "mean_steps": 29.88,
+        "latency_ms_per_plan": 0.5157
+      },
+      "long": {
+        "success_rate": 0.375,
+        "final_distance_mean": 0.6069,
+        "final_distance_std": 0.3581,
+        "mean_steps": 49.62,
+        "latency_ms_per_plan": 0.5113
+      },
+      "overall": {
+        "success_rate": 0.6667,
+        "final_distance_mean": 0.4131,
+        "latency_ms_per_plan": 0.5119
+      }
+    }
+  },
+  "latency_speedup": {
+    "search_free_latency_ms": 0.5119,
+    "forward_cem_latency_ms": 35.8123,
+    "bidirectional_meet_latency_ms": 41.0131,
+    "speedup_vs_forward_cem": 70.0,
+    "speedup_vs_bidirectional_meet": 80.1
+  }
+}

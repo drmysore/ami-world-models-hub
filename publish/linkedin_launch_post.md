@@ -1,32 +1,21 @@
-# LinkedIn Launch Post — AMI Labs World Models Portfolio
+# LinkedIn Launch Post — Full 8-Project AMI Labs World Models Suite
 
-Over the past week, I built and benchmarked a 4-repository open-source engineering suite reproducing and extending **AMI Labs' 2026 JEPA World-Model research stack**—entirely from raw pixels in PyTorch, with 75 automated tests and reproducible CPU benchmarks.
+I just completed and open-sourced an **8-project (9-repository) PyTorch engineering suite** reproducing and benchmarking **AMI Labs' & FAIR's 2026 JEPA World-Model research stack**—from raw pixels, with **118/118 passing tests**, 16 reproducible plots, and a live interactive showcase.
 
-Why world models instead of scaling LLMs alone? Because physical reliability, safety guardrails, and planning require predicting the consequences of actions in abstract representation space—not hallucinating pixels or tokens.
+Live Showcase: https://drmysore.github.io/ami-world-models-hub/
+Hub Repo: https://github.com/drmysore/ami-world-models-hub
 
-Here is what emerged when running all four pillars head-to-head:
+Here are the 8 pillars and what the numbers actually showed:
 
-1. **LeWorldModel (`SIGReg`) — Stability & Physical Surprise Anomaly Detection** (*arXiv:2603.19312*)
-   - Removing `SIGReg` caused a **245× latent collapse** that made prediction MSE look near-zero (`3.2e-5`) while destroying physical semantics (probe R² `0.275` vs. **`0.961`**).
-   - With `SIGReg`, latent CEM planning hit **100% goal-reaching success** (including cross-room doorway navigation) and multi-step prediction surprise detected unphysical anomalies (teleportation, wall-phasing, actuator faults) at **0.910 AUROC**.
-   - Repo: https://github.com/drmysore/lewm-control-anomaly-lab
+1. **LeWorldModel (`SIGReg`)** (*arXiv:2603.19312*) — Prevents 245× latent collapse, hits **100% visual CEM planning**, and detects physical anomalies at **0.910 AUROC**.
+2. **Counterfactual World Models** (*arXiv:2611.24778*) — Zero-retraining residual reuse lifts state R² to **0.963–0.992**, confirms the $O(h^2)$ scaling law (slope **1.93**), hits **97.5%** drone hindsight planning, and classifies Bad Decision vs. Bad Luck at **91.0%**.
+3. **H-JEPA** (*arXiv:2610.06805, ICLR 2027*) — 3-level subgoal hierarchy jumps 2-doorway navigation **10% → 70%** with **99%+** distractor invariance.
+4. **Multiple Shooting Benchmark** (*arXiv:2612.27954*) — Cuts obstacle error **3.7×** and gradient norms **8×** vs. Single-Shooting GD, and is the only planner to stabilize `PendulumSwingUp`.
+5. **Causal-JEPA (C-JEPA)** (*arXiv:2602.11389, ICML 2026*) — Object-level latent masking reaches **91.7%** counterfactual intervention accuracy and **83.3%** multi-object MPC pushing using **93.75% fewer tokens** (4 slots vs. 64 patches, **3.3× faster**).
+6. **V-JEPA 2.1 Dense Robotics** (*arXiv:2603.14482*) — Dense predictive loss + deep self-supervision lifts segmentation mIoU to **0.690** (+6.3%), cuts keypoint error **15.8%**, and boosts zero-shot robotic reach (**70% vs. 30%**), grasp (**55% vs. 30%**), and pick-and-place (**45% vs. 30%**).
+7. **VL-JEPA Selective Decoding** (*arXiv:2512.10942*) — Beats a 2.2× larger autoregressive VLM on 96-way VQA (**76.5% vs. 65.0%**), ranks **44.4× faster**, and cuts stream decoder calls by **88.7%** via embedding-drift gating (**2.84×** end-to-end speedup).
+8. **Bidirectional + Search-Free Intent (`ReWorldModel` + `INTACT`)** (*arXiv:2607.26056*) — Meet-in-the-middle forward+backward planning hits **87.5%** on long S/U-corridors (+50 pp over Forward CEM), while amortized search-free intent runs **70× faster** (`0.51 ms/plan`).
 
-2. **Counterfactual World Models — "What If?" Without Retraining** (*arXiv:2611.24778*)
-   - Using zero-retraining residual reuse ($\hat{z}_{t+1}(a') = z_{t+1} + \mu(H_t, a') - \mu(H_t, a_t)$), counterfactual state R² jumped from `0.360` → **`0.963`** on a boat in hidden currents and `0.635` → **`0.992`** on a drone in wind gusts.
-   - Hindsight planning jumped from `9.2%` → **`56.7%`** (Boat) and `30.0%` → **`97.5%`** (Drone), with **91.0% accuracy** separating Bad Decisions from Bad Luck—and confirmed the exact $O(h^2)$ scaling law (fitted slope **`1.93`**) plus the multiplicative-disturbance failure boundary.
-   - Repo: https://github.com/drmysore/counterfactual-jepa-whatif
-
-3. **H-JEPA — Hierarchical Visual Planning Under Distractors** (*arXiv:2610.06805*)
-   - Stacking 3 independent JEPA levels ($\Delta t \in \{1, 4, 12\}$) boosted long-horizon 2-doorway planning from **10.0% (Flat JEPA) → 50.0% (2-Level) → 70.0% (3-Level)** while filtering out moving background distractors at **98.9%–99.4% invariance**.
-   - Repo: https://github.com/drmysore/hjepa-hierarchical-planner
-
-4. **Multiple Shooting for Latent-Space Planning** (*arXiv:2612.27954*)
-   - Comparing Random Shooting, CEM, Single-Shooting GD, and Augmented Lagrangian Multiple Shooting across 3 tasks and 4 horizons ($H \in \{6, 12, 20, 30\}$): Multiple Shooting reduced `ObstacleAvoid2D` error **3.7×** vs. Single-Shooting GD (`0.235` vs. `0.870`), cut max gradient norms **8×**, and was the **only planner** to achieve upright stabilization on torque-limited `PendulumSwingUp`.
-   - Repo: https://github.com/drmysore/jepa-planner-benchmark
-
-Full portfolio hub, interactive analysis, and reproducible benchmarks:
-https://github.com/drmysore/ami-world-models-hub
-
-If you're building in physical AI, robotics, industrial control, or JEPA world models, I'd love to compare notes!
+All 9 repositories are MIT-licensed and open on GitHub under `drmysore`. Would love feedback from anyone working on physical AI, JEPA, or robotics!
 
 #WorldModels #AMILabs #JEPA #PhysicalAI #Robotics #MachineLearning #OpenSource #PyTorch
